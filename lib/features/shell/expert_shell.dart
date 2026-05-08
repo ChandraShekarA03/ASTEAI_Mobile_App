@@ -6,6 +6,7 @@ import '../../core/models/workspace_permissions.dart';
 import '../expert/expert_earnings_page.dart';
 import '../expert/expert_opportunities_page.dart';
 import '../expert/expert_proposals_page.dart';
+import '../expert/expert_products_page.dart';
 import '../expert/expert_services_page.dart';
 import 'workspace_shell.dart';
 
@@ -83,11 +84,15 @@ class ExpertShell extends StatelessWidget {
         const WorkspaceTab(
           path: '/expert/services',
           access: WorkspaceAccessRule(allowedRoles: {UserRole.expert}, requiresVerified: true, requiresActive: true),
-          label: 'Services',
+          label: 'Marketplace',
           icon: Icons.storefront_rounded,
-          title: 'Expert services',
-          subtitle: 'Package your work into fixed-scope offers.',
-          content: [ExpertServicesPage(embedded: true)],
+          title: 'Services & Products',
+          subtitle: 'Manage your fixed-scope offers and digital assets.',
+          content: [
+            ExpertServicesPage(embedded: true),
+            Divider(height: 32),
+            ExpertProductsPage(),
+          ],
         ),
         const WorkspaceTab(
           path: '/expert/earnings',

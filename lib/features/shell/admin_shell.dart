@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/models/user_role.dart';
 import '../../core/models/workspace_access.dart';
 import '../../core/models/workspace_permissions.dart';
+import '../admin/admin_dashboard_page.dart';
+import '../admin/admin_review_page.dart';
 import 'workspace_shell.dart';
 
 class AdminShell extends StatelessWidget {
@@ -47,22 +49,16 @@ class AdminShell extends StatelessWidget {
           icon: Icons.inbox_rounded,
           title: 'Admin queue',
           subtitle: 'Pending reviews, verifications, disputes, and moderation tasks.',
-          content: [
-            ListTile(title: Text('Expert verification'), subtitle: Text('12 profiles waiting for review.')),
-            ListTile(title: Text('Dispute queue'), subtitle: Text('4 active cases need attention.')),
-          ],
+          content: [AdminReviewPage()],
         ),
         const WorkspaceTab(
           path: '/admin/users',
           access: WorkspaceAccessRule(allowedRoles: {UserRole.admin}, requiresActive: true),
-          label: 'Users',
-          icon: Icons.people_alt_rounded,
-          title: 'User governance',
-          subtitle: 'Review accounts, status changes, and trust signals.',
-          content: [
-            ListTile(title: Text('Suspended account audit'), subtitle: Text('3 records flagged for escalation.')),
-            ListTile(title: Text('Buyer approvals'), subtitle: Text('7 users pending access review.')),
-          ],
+          label: 'Analytics',
+          icon: Icons.analytics_rounded,
+          title: 'Admin Dashboard',
+          subtitle: 'Marketplace activity, retention, and financial visibility.',
+          content: [AdminDashboardPage()],
         ),
         const WorkspaceTab(
           path: '/admin/finance',

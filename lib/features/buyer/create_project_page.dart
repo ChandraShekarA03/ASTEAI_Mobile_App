@@ -42,8 +42,8 @@ class _CreateProjectPageState extends ConsumerState<CreateProjectPage> {
         ownerId: session!.userId!,
         title: _titleController.text.trim(),
         summary: _summaryController.text.trim(),
-        budgetMin: double.parse(_budgetMinController.text.trim()),
-        budgetMax: double.parse(_budgetMaxController.text.trim()),
+        budgetMin: double.tryParse(_budgetMinController.text.trim()) ?? 0,
+        budgetMax: double.tryParse(_budgetMaxController.text.trim()) ?? 0,
       );
 
       if (mounted) {

@@ -8,12 +8,12 @@ class BuyerContractRepository {
   final SupabaseClient client;
 
   Future<List<BuyerContract>> listContracts({required String userId, required bool isExpert}) async {
-    final query = client.from('buyer_contracts').select();
+    var query = client.from('buyer_contracts').select();
     
     if (isExpert) {
-      query.eq('expert_id', userId);
+      query = query.eq('expert_id', userId);
     } else {
-      query.eq('owner_id', userId);
+      query = query.eq('owner_id', userId);
     }
 
     final rows = await query.order('created_at', ascending: false);

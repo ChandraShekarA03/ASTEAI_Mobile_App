@@ -124,7 +124,7 @@ class _ProposalCard extends ConsumerWidget {
         expertName: proposal.expertName,
         title: project.title,
         totalValue: proposal.proposedRate,
-        depositRequired: (double.parse(proposal.proposedRate) * 0.2).toStringAsFixed(2), // 20% deposit
+        depositRequired: ((double.tryParse(proposal.proposedRate) ?? 0) * 0.2).toStringAsFixed(2), // 20% deposit
         startDate: DateTime.now(),
         endDate: DateTime.now().add(Duration(days: int.tryParse(proposal.estimatedDays) ?? 7)),
         description: proposal.summary,

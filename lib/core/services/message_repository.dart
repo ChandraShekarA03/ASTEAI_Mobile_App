@@ -35,11 +35,20 @@ class MessageRepository {
       'attachment_url': attachmentUrl,
     });
 
-    // Update last message in conversation
+    // Update sender's conversation row
     await client.from('conversations').update({
       'last_message': text,
       'last_message_time': DateTime.now().toIso8601String(),
-    }).eq('id', conversationId);
+    }).eq('id', conversationId).eq('user_id', senderId);
+
+    // Update recipient's conversation row (increment unread)
+    // Note: This assumes we know the recipientId. For simplicity in this demo,
+    // we'll try to update any row with this conversationId that IS NOT the sender.
+    await client.rpc('increment_unread_count', params: {
+      'p_conversation_id': conversationId,
+      'p_sender_id': senderId,
+      'p_message': text,
+    });
   }
 
   Stream<List<AppMessage>> subscribeToMessages({required String conversationId}) {
